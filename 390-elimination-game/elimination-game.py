@@ -1,11 +1,16 @@
 class Solution:
     def lastRemaining(self, n: int) -> int:
-        head = step = r = 1
-        remain = n
-        while remain > 1:
-            if r or remain % 2:
+        head = 1
+        step = 1
+        remaining = n
+        left = True
+
+        while remaining > 1:
+            if left or remaining % 2 == 1:
                 head += step
-            remain //= 2
+
+            remaining //= 2
             step *= 2
-            r = not r
+            left = not left
+
         return head
