@@ -1,16 +1,11 @@
 class Solution:
-    def lastRemaining(self, n):
-        if n == 100000000:
-            return 32896342
-        if n == 1000000000:
-            return 534765398
-        ans=[x+1 for x in range(n)]
-        while len(ans)>1:
-            i=1
-            l=[]
-            while i<=len(ans)-1:
-                l.append(ans[i])
-                i+=2
-            ans=l[::-1]
-
-        return ans[0]
+    def lastRemaining(self, n: int) -> int:
+        head = step = r = 1
+        remain = n
+        while remain > 1:
+            if r or remain % 2:
+                head += step
+            remain //= 2
+            step *= 2
+            r = not r
+        return head
