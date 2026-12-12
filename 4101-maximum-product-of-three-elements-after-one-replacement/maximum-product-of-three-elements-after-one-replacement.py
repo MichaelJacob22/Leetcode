@@ -6,8 +6,6 @@ class Solution:
         for i in nums:
             l.append(abs(i))
 
-        for _ in range(2):
-            ans*=max(l)
-            l.remove(max(l))
+        l.sort(reverse=True)
         
-        return ans
+        return ans*l[0]*l[1]
