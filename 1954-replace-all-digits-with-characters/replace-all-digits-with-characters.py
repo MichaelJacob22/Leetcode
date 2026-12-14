@@ -1,11 +1,8 @@
 class Solution:
     def replaceDigits(self, s: str) -> str:
-        ans=""
+        ans=list(s)
 
-        for i in s:
-            if i.isdigit():
-                a=chr(ord(ans[-1])+int(i))
-            else:
-                a=i
-            ans+=a
-        return ans
+        for i in range(1,len(s),2):
+            ans[i]=chr(ord(ans[i-1])+int(ans[i]))
+            
+        return "".join(ans)
