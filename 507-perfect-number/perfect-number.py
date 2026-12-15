@@ -13,4 +13,4 @@ class Solution:
                 if i!=num//i:
                     a+=num//i
 
-        return True if num == a else False
+        return num == a
