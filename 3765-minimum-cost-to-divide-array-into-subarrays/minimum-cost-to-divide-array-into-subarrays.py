@@ -7,10 +7,10 @@ class Solution:
             s[i + 1] = s[i] + nums[i]
             c[i + 1] = c[i] + cost[i]
 
-        f = [0] * (n + 1)
+        f = [float('inf')] * (n + 1)
+        f[0] = 0
+
         for i in range(1, n + 1):
-            f[i] = min(
-                f[j] + s[i] * (c[i] - c[j]) + k * (c[n] - c[j])
-                for j in range(i)
-            )
+            for j in range(i):
+                f[i] = min(f[i],f[j] + s[i] * (c[i] - c[j]) + k * (c[n] - c[j]))
         return f[n]
