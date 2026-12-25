@@ -8,6 +8,7 @@ class Solution:
             for m in range(len(a)):
                 l.append(not a[m])
             return l
+            
         def button2(a):
             l=[]
             for m in range(len(a)):
@@ -16,6 +17,7 @@ class Solution:
                 else:
                     l.append(a[m])
             return l 
+
         def button3(a):
             l=[]
             for m in range(len(a)):
@@ -24,6 +26,7 @@ class Solution:
                 else:
                     l.append(not a[m])
             return l
+
         def button4(a):
             l=[]
             k=0
