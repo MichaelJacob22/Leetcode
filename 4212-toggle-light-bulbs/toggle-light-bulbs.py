@@ -9,5 +9,4 @@ class Solution:
             if v%2 !=0:
                 ans.append(k)
         
-        ans.sort()
-        return ans
+        return sorted(ans)
