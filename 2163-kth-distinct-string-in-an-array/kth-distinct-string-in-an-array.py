@@ -1,10 +1,8 @@
+from collections import Counter
+
 class Solution:
     def kthDistinct(self, arr: list[str], k: int) -> str:
-        f={}
-
-        for i in arr:
-            f[i]=f.get(i,0)+1
-        
+        f=Counter(arr)
         count=0
         for i in arr:
             if f[i]==1:
